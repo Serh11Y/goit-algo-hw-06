@@ -1,23 +1,23 @@
 from collections import UserDict
 
 
-class Field:
+class Field: # було надано шаблоном ДЗ
     def __init__(self, value):
         self.value = value
 
     def __str__(self):
         return str(self.value)
 
-class Name(Field):
+class Name(Field): # не було ніяких умов в завданні тому тут нічого не робив
     pass
 
 class Phone(Field):
     def __init__(self, value):
         if not (isinstance(value, str) and value.isdigit() and len(value) == 10):
             raise ValueError("Phone number must contain exactly 10 digits.")
-        super().__init__(value)
+        super().__init__(value) # була умова про наслідування із Field
     
-class Record:
+class Record: 
     def __init__(self, name):
         self.name = Name(name)
         self.phones = []
@@ -45,10 +45,10 @@ class Record:
                 return item
         return None
 
-    def __str__(self):
+    def __str__(self): # цей метод був у шаблоні, всі інші із технічного завдання
         return f"Contact name: {self.name.value}, phones: {'; '.join(p.value for p in self.phones)}"
 
-class AddressBook(UserDict):
+class AddressBook(UserDict): # робив речення за реченням із технічного завдання
     def add_record(self, record):
         self.data[record.name.value] = record
 
@@ -61,6 +61,7 @@ class AddressBook(UserDict):
     def __str__(self):
         return "\n".join(str(record) for record in self.data.values())
 
+# блок рекомендованих перевірок із ДЗ, як вони були надані в ДЗ
 book = AddressBook()
 
 john_record = Record("John")
